@@ -1,0 +1,15 @@
+{
+  "name": "Catat Pengeluaran",
+  "short_name": "Pengeluaran",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAvUlEQVR4nO3YwQnCMBQF0U2sQq3QwA1YgQ0YgQ2YgQ0YgQ2YgQ0YgQ2YgR3gk2mTgq8l7nVvJkQk8c8z8o2kqYwAAAAAAAAAAAPCw2mZcX1m3k7oWgkq3m6h4bG2wqfYxqQm0qQ9c0l1m8o8r2h1m1m0mVb0t8dQf2m1m6g5s8cCqGk1vQkQAAAAAAAAAAAPB3B6oKcF2g3g0AAAAASUVORK5CYII=",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

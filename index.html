@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <title>Catatan Keuangan</title>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">Rp</div>
+      <div>
+        <h1>Catatan Keuangan</h1>
+        <p class="sub">Modern Catatan Keuangan</p>
+      </div>
+    </div>
+    <button id="btnInstall" class="btn ghost" hidden>Install</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Tambah Transaksi</h2>
+
+      <form id="formTx" class="grid">
+        <label class="field">
+          <span>Tanggal</span>
+          <input id="date" type="date" required />
+        </label>
+
+        <label class="field">
+          <span>Jenis</span>
+          <select id="type">
+            <option value="expense">Pengeluaran</option>
+            <option value="income">Pemasukan</option>
+          </select>
+        </label>
+
+        <label class="field full">
+          <span>Kategori</span>
+          <input id="category" type="text" placeholder="mis. Makan, Transport, Pulsa" maxlength="32" required />
+        </label>
+
+        <label class="field full">
+          <span>Catatan (Opsional)</span>
+          <input id="note" type="text" placeholder="mis. kopi susu" maxlength="60" />
+        </label>
+
+        <label class="field full">
+          <span>Nominal (Rp)</span>
+          <input id="amount" inputmode="numeric" placeholder="50000" required />
+        </label>
+
+        <div class="actions full">
+          <button class="btn" type="submit">Simpan</button>
+          <button class="btn ghost" type="button" id="btnReset">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2>Ringkasan</h2>
+        <div class="pill" id="pillCount">0 Transaksi</div>
+      </div>
+
+      <div class="summary">
+        <div class="sum-box">
+          <div class="label">Pemasukan</div>
+          <div class="value" id="sumIncome">Rp0</div>
+        </div>
+        <div class="sum-box">
+          <div class="label">Pengeluaran</div>
+          <div class="value" id="sumExpense">Rp0</div>
+        </div>
+        <div class="sum-box">
+          <div class="label">Saldo</div>
+          <div class="value" id="sumBalance">Rp0</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input id="q" class="search" placeholder="Cari kategori/catatan..." />
+        <select id="filterType" class="select">
+          <option value="all">Semua</option>
+          <option value="expense">Pengeluaran</option>
+          <option value="income">Pemasukan</option>
+        </select>
+        <input id="filterMonth" class="select" type="month" />
+      </div>
+
+      <div class="list-head">
+        <span>Transaksi</span>
+        <div class="mini-actions">
+          <button class="btn tiny ghost" id="btnExport">Export</button>
+          <label class="btn tiny ghost file">
+            Import
+            <input id="fileImport" type="file" accept="application/json" hidden />
+          </label>
+          <button class="btn tiny danger" id="btnClear">Hapus semua</button>
+        </div>
+      </div>
+
+      <ul id="list" class="list"></ul>
+
+      <details class="help">
+        <summary>Export CSV</summary>
+        <div class="help-body">
+          <button class="btn ghost" id="btnExportCSV">Download CSV</button>
+          <p class="muted">CSV bisa dibuka di Excel/Spreadsheet.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="muted">&copy; 2026 Muhammad Nur Fauzi. Seluruh Hak Cipta Dilindungi.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
